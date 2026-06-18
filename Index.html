@@ -1,0 +1,845 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+
+<title>SABA EDUCATIONAL ACADEMY (SEA)</title>
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<style>
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+font-family:Segoe UI,Arial,sans-serif;
+}
+
+body{
+min-height:100vh;
+background:#f4f7fb;
+display:flex;
+flex-direction:column;
+}
+
+
+/* HEADER */
+
+header{
+background:linear-gradient(90deg,#003566,#0077b6);
+color:white;
+text-align:center;
+padding:25px;
+}
+
+header h1{
+font-size:30px;
+}
+
+header p{
+margin-top:8px;
+}
+
+
+
+/* LOGIN */
+
+#loginPage{
+flex:1;
+display:flex;
+justify-content:center;
+align-items:center;
+}
+
+
+.login-box{
+background:white;
+width:90%;
+max-width:380px;
+padding:30px;
+border-radius:20px;
+text-align:center;
+box-shadow:0 10px 25px #bbb;
+}
+
+
+.login-box h2{
+font-size:40px;
+color:#003566;
+margin-bottom:20px;
+}
+
+
+input,select{
+
+width:100%;
+padding:12px;
+margin:8px 0;
+border:1px solid #ccc;
+border-radius:10px;
+
+}
+
+
+button{
+
+background:#0077b6;
+color:white;
+border:none;
+padding:10px 15px;
+border-radius:8px;
+cursor:pointer;
+
+}
+
+
+button:hover{
+
+background:#003566;
+
+}
+
+
+
+/* DASHBOARD */
+
+#dashboard{
+
+display:none;
+padding:25px;
+flex:1;
+
+}
+
+
+.welcome{
+
+background:white;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px #ddd;
+margin-bottom:20px;
+
+}
+
+
+
+.cards{
+
+display:grid;
+grid-template-columns:repeat(auto-fit,minmax(170px,1fr));
+gap:20px;
+
+}
+
+
+
+.card{
+
+background:white;
+padding:25px;
+border-radius:18px;
+text-align:center;
+box-shadow:0 5px 15px #ddd;
+cursor:pointer;
+transition:.3s;
+
+}
+
+
+.card:hover{
+
+transform:translateY(-5px);
+
+}
+
+
+.icon{
+
+font-size:40px;
+
+}
+
+
+
+/* PANELS */
+
+.panel{
+
+display:none;
+background:white;
+margin-top:25px;
+padding:20px;
+border-radius:15px;
+box-shadow:0 5px 15px #ddd;
+
+}
+
+
+
+table{
+
+width:100%;
+border-collapse:collapse;
+margin-top:15px;
+
+}
+
+
+th{
+
+background:#003566;
+color:white;
+padding:12px;
+
+}
+
+
+td{
+
+padding:10px;
+border-bottom:1px solid #ddd;
+
+}
+
+
+
+.edit{
+background:#ff9800;
+}
+
+.delete{
+background:#d00000;
+}
+
+.pay{
+background:green;
+}
+
+.unpaid{
+background:red;
+}
+
+
+
+/* FOOTER */
+
+footer{
+
+background:#003566;
+color:white;
+text-align:center;
+padding:20px;
+margin-top:auto;
+
+}
+
+
+footer span{
+
+display:block;
+margin:5px;
+
+}
+
+
+
+@media(max-width:600px){
+
+header h1{
+font-size:22px;
+}
+
+table{
+font-size:12px;
+}
+
+}
+
+
+</style>
+
+</head>
+
+
+<body>
+
+
+<header>
+
+<h1>SABA EDUCATIONAL ACADEMY (SEA)</h1>
+
+<p>Quality Education • Bright Future</p>
+
+</header>
+
+
+
+<div id="loginPage">
+
+<div class="login-box">
+
+<h2>SEA</h2>
+
+
+<input type="text" placeholder="Username">
+
+
+<input type="password" placeholder="Password">
+
+
+<button onclick="login()">LOGIN</button>
+
+
+</div>
+
+</div>
+
+
+
+<div id="dashboard">
+
+
+<div class="welcome">
+
+<h2>SEA MANAGEMENT SYSTEM</h2>
+
+<p>Student • Fee • Subject • Tutor Management</p>
+
+</div>
+
+
+
+<div class="cards">
+
+
+<div class="card" onclick="showPanel('studentPanel')">
+
+<div class="icon">👨‍🎓</div>
+
+<h3>Students</h3>
+
+</div>
+
+
+<div class="card" onclick="showPanel('feePanel')">
+
+<div class="icon">💰</div>
+
+<h3>Fee Submission</h3>
+
+</div>
+
+
+<div class="card" onclick="showPanel('subjectPanel')">
+
+<div class="icon">📚</div>
+
+<h3>Subjects</h3>
+
+</div>
+
+
+<div class="card" onclick="showPanel('tutorPanel')">
+
+<div class="icon">👨‍🏫</div>
+
+<h3>Tutors</h3>
+
+</div>
+
+
+</div>
+<!-- STUDENTS PANEL -->
+
+<div class="panel" id="studentPanel">
+
+<h2>👨‍🎓 Students Management</h2>
+
+<input id="sName" placeholder="Student Name">
+
+<input id="sAddress" placeholder="Student Address">
+
+<input id="sContact" placeholder="Student Contact Number">
+
+<input id="sClass" placeholder="Class">
+
+
+<button onclick="addStudent()">Add Student</button>
+
+
+<table>
+
+<thead>
+
+<tr>
+<th>Name</th>
+<th>Address</th>
+<th>Contact</th>
+<th>Class</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+
+<tbody id="studentData">
+
+</tbody>
+
+
+</table>
+
+</div>
+
+
+
+
+<!-- FEE PANEL -->
+
+<div class="panel" id="feePanel">
+
+<h2>💰 Fee Submission</h2>
+
+
+<input id="feeStudent" placeholder="Student Name">
+
+<input id="feeAmount" placeholder="Fee Amount">
+
+
+<button onclick="addFee()">Add Fee</button>
+
+
+<table>
+
+<thead>
+
+<tr>
+<th>Student</th>
+<th>Amount</th>
+<th>Status</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+
+<tbody id="feeData">
+
+</tbody>
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+
+<!-- SUBJECT PANEL -->
+
+<div class="panel" id="subjectPanel">
+
+<h2>📚 Subjects</h2>
+
+
+<input id="subjectName" placeholder="Subject Name">
+
+
+<button onclick="addSubject()">Add Subject</button>
+
+
+<table>
+
+<thead>
+<tr>
+<th>Subject</th>
+<th>Action</th>
+</tr>
+</thead>
+
+
+<tbody id="subjectData"></tbody>
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+
+<!-- TUTOR PANEL -->
+
+<div class="panel" id="tutorPanel">
+
+
+<h2>👨‍🏫 Tutors</h2>
+
+
+<input id="tutorName" placeholder="Tutor Name">
+
+
+<input id="tutorSubject" placeholder="Subject">
+
+
+<input id="tutorContact" placeholder="Contact">
+
+
+<button onclick="addTutor()">Add Tutor</button>
+
+
+<table>
+
+<thead>
+
+<tr>
+<th>Name</th>
+<th>Subject</th>
+<th>Contact</th>
+<th>Action</th>
+</tr>
+
+</thead>
+
+
+<tbody id="tutorData"></tbody>
+
+
+</table>
+
+
+</div>
+
+
+
+
+
+<footer>
+
+<span>SABA EDUCATIONAL ACADEMY (SEA)</span>
+
+<span>📱 WhatsApp: 0300-1234567</span>
+
+<span>☎ PTCL: 042-12345678</span>
+
+<span>© 2026 All Rights Reserved</span>
+
+
+</footer>
+
+
+
+
+
+
+
+<script>
+
+
+function login(){
+
+document.getElementById("loginPage").style.display="none";
+
+document.getElementById("dashboard").style.display="block";
+
+}
+
+
+
+
+
+function showPanel(id){
+
+let panels=document.querySelectorAll(".panel");
+
+panels.forEach(function(p){
+
+p.style.display="none";
+
+});
+
+
+document.getElementById(id).style.display="block";
+
+}
+
+
+
+
+
+// STUDENTS
+
+
+function addStudent(){
+
+
+let name=sName.value;
+
+let address=sAddress.value;
+
+let contact=sContact.value;
+
+let clas=sClass.value;
+
+
+
+let row=document.createElement("tr");
+
+
+row.innerHTML=
+
+`
+<td>${name}</td>
+<td>${address}</td>
+<td>${contact}</td>
+<td>${clas}</td>
+
+<td>
+
+<button class="edit" onclick="editRow(this)">
+✏️
+</button>
+
+
+<button class="delete" onclick="deleteRow(this)">
+🗑️
+</button>
+
+</td>
+`;
+
+
+studentData.appendChild(row);
+
+
+
+sName.value="";
+sAddress.value="";
+sContact.value="";
+sClass.value="";
+
+
+}
+
+
+
+
+
+
+
+// FEE
+
+
+function addFee(){
+
+
+let name=feeStudent.value;
+
+let amount=feeAmount.value;
+
+
+
+let row=document.createElement("tr");
+
+
+row.innerHTML=
+
+`
+<td>${name}</td>
+
+<td>${amount}</td>
+
+<td>
+
+<button class="pay" onclick="paid(this)">
+PAID
+</button>
+
+
+<button class="unpaid" onclick="unpaid(this)">
+UNPAID
+</button>
+
+
+</td>
+
+
+<td>
+
+<button class="delete" onclick="deleteRow(this)">
+🗑️
+</button>
+
+</td>
+
+`;
+
+
+
+feeData.appendChild(row);
+
+
+
+feeStudent.value="";
+feeAmount.value="";
+
+
+}
+
+
+
+
+
+
+function paid(btn){
+
+btn.parentElement.innerHTML=
+"<b style='color:green'>PAID ✓</b>";
+
+}
+
+
+
+function unpaid(btn){
+
+btn.parentElement.innerHTML=
+"<b style='color:red'>UNPAID ✗</b>";
+
+}
+
+
+
+
+
+
+// SUBJECTS
+
+
+function addSubject(){
+
+
+let row=document.createElement("tr");
+
+
+row.innerHTML=
+
+`
+<td>${subjectName.value}</td>
+
+<td>
+
+<button class="edit">✏️</button>
+
+<button class="delete" onclick="deleteRow(this)">
+🗑️
+</button>
+
+</td>
+`;
+
+
+subjectData.appendChild(row);
+
+
+subjectName.value="";
+
+
+}
+
+
+
+
+
+
+// TUTORS
+
+
+function addTutor(){
+
+
+let row=document.createElement("tr");
+
+
+row.innerHTML=
+
+`
+<td>${tutorName.value}</td>
+
+<td>${tutorSubject.value}</td>
+
+<td>${tutorContact.value}</td>
+
+
+<td>
+
+<button class="edit">✏️</button>
+
+<button class="delete" onclick="deleteRow(this)">
+🗑️
+</button>
+
+
+</td>
+
+`;
+
+
+
+tutorData.appendChild(row);
+
+
+tutorName.value="";
+tutorSubject.value="";
+tutorContact.value="";
+
+
+}
+
+
+
+
+
+
+
+function deleteRow(btn){
+
+btn.parentElement.parentElement.remove();
+
+}
+
+
+
+function editRow(btn){
+
+
+let row=btn.parentElement.parentElement;
+
+
+let name=prompt("Edit Name",row.cells[0].innerHTML);
+
+
+if(name){
+
+row.cells[0].innerHTML=name;
+
+}
+
+
+}
+
+
+
+</script>
+
+
+</body>
+
+  </html>
